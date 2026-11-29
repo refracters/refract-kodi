@@ -19,6 +19,20 @@ def _ids(uniqueid):
     return [(key, uniqueid[key]) for key in ID_ORDER if uniqueid.get(key)]
 
 
+def _same_show(kodi_show_ids, found_show_ids):
+    """Whether the show Refract found is the one Kodi plays: no id type both know disagrees.
+
+    Some libraries give an episode its show's id as its own. Taken as an episode id, that number can
+    name an episode of another show (The Gilded Age's TMDB id 81723 is Bergerac S4E5's, 2026-11-29).
+    """
+    found_show_ids = found_show_ids or {}
+    for id_type, kodi_id in kodi_show_ids:
+        found_id = found_show_ids.get(id_type)
+        if found_id is not None and str(found_id) != str(kodi_id):
+            return False
+    return True
+
+
 class Playing:
     """What is playing, read through JSON-RPC when playback starts."""
 
@@ -124,9 +138,14 @@ class RefractPlayer(xbmc.Player):
             kodi.notify(kodi.string(32027, playing.label))
 
     def _mark_episode(self, playing):
-        # The episode's own id first: Refract maps it to its show and to TMDB's numbering.
+        # The episode's own id first: Refract maps it to its show and to TMDB's numbering. An id equal to
+        # its show's is the show's, and an episode of another show than Kodi's is never marked.
         for id_type, external_id in playing.ids:
+            if (id_type, external_id) in playing.show_ids:
+                continue
             for found in api.search(id_type, external_id, "episode"):
+                if not _same_show(playing.show_ids, (found.get("show") or {}).get("ids")):
+                    continue
                 if self._mark_found_episode(found):
                     return True
         # Else the show with Kodi's season and episode numbers. A library scraped from TMDB numbers
