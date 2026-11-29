@@ -6,8 +6,16 @@ update without a tap.
 
 ## Status
 
-Version 0.1.3. Not yet in Kodi's official repository: install it from the zip of the
-[latest release](https://github.com/refracters/refract-kodi/releases/latest).
+Version 0.1.3. In Kodi's official add-on repository since 0.1.2: in Kodi, Settings › Add-ons ›
+Install from repository › Kodi Add-on repository › Services › Refract. Kodi then updates it by itself
+once a new version is accepted there ([xbmc/repo-scripts](https://github.com/xbmc/repo-scripts), branch
+`matrix`).
+
+A version not accepted there yet installs from the zip of the
+[latest release](https://github.com/refracters/refract-kodi/releases/latest): download the zip, copy it
+where Kodi can read it (the device's storage, a USB stick, a network share), then Settings › Add-ons ›
+Install from zip file. A GitHub page added as a source in Kodi's file manager shows nothing: Kodi only
+browses folders that list their files.
 
 ## What it does
 
