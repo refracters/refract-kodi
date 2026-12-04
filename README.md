@@ -6,7 +6,7 @@ update without a tap.
 
 ## Status
 
-Version 0.1.3. In Kodi's official add-on repository since 0.1.2: in Kodi, Settings › Add-ons ›
+Version 0.1.4. In Kodi's official add-on repository since 0.1.2: in Kodi, Settings › Add-ons ›
 Install from repository › Kodi Add-on repository › Services › Refract. Kodi then updates it by itself
 once a new version is accepted there ([xbmc/repo-scripts](https://github.com/xbmc/repo-scripts), branch
 `matrix`).
@@ -25,10 +25,20 @@ browses folders that list their files.
 - **Marks finished plays only.** A play counts once its furthest position passes the threshold
   (90 % by default); a partial play writes nothing. Movies are logged with an `Idempotency-Key`, so a
   retry never logs a play twice.
-- **Matches by ids, never by title.** An episode by its own TMDB, TheTVDB or IMDb id when Refract finds
-  it on the show Kodi plays, else by its
-  show's id with Kodi's season and episode numbers (TheTVDB numbering when the library was scraped
-  from TheTVDB). A movie by its TMDB or IMDb id. Items without ids (most streams) are skipped.
+- **Matches by ids, never by title.** An episode of the library by its own TMDB, TheTVDB or IMDb id when
+  Refract finds it on the show Kodi plays, else by its show's id with Kodi's season and episode numbers
+  (TheTVDB numbering when the library was scraped from TheTVDB). An episode played outside the library
+  (an add-on playing from a Trakt or TMDB list), for which Kodi knows no show: by its own id when Refract
+  finds it with Kodi's season and number, else by the same id read as its show's, kept only when that
+  show's title is the one Kodi shows (such add-ons often give an episode its show's id; the title
+  confirms an id, it never finds a title). A movie by its TMDB or IMDb id. Items without ids (most
+  streams) are skipped.
+
+## Tests
+
+```sh
+python3 -m unittest discover tests
+```
 
 Settings: mark episodes, mark movies, threshold, notification.
 
